@@ -8,11 +8,14 @@ import AssetAllocation from './pages/AssetAllocation';
 import Maintenance from './pages/Maintenance';
 import Login from './pages/Login';
 
-// Placeholder Pages
-const ResourceBooking = () => <div><h1>Resource Booking</h1></div>;
-const Audit = () => <div><h1>Asset Audit</h1></div>;
-const Reports = () => <div><h1>Reports & Analytics</h1></div>;
-const Notifications = () => <div><h1>Activity Logs & Notifications</h1></div>;
+import ResourceBooking from './pages/ResourceBooking';
+import Audit from './pages/Audit';
+import Reports from './pages/Reports';
+import Notifications from './pages/Notifications';
+
+// Admin Imports
+import AdminLayout from './components/AdminLayout';
+import AdminDashboard from './pages/admin/AdminDashboard';
 
 function App() {
   return (
@@ -30,6 +33,10 @@ function App() {
           <Route path="audit" element={<Audit />} />
           <Route path="reports" element={<Reports />} />
           <Route path="notifications" element={<Notifications />} />
+        </Route>
+
+        <Route path="/admin" element={<AdminLayout />}>
+          <Route index element={<AdminDashboard />} />
         </Route>
         
         <Route path="*" element={<Navigate to="/" replace />} />

@@ -1,0 +1,42 @@
+version: "3.9"
+
+services:
+  # ── Backend (FastAPI) ─────────────────────────────────────────────────────────
+  backend:
+    build:
+      context: ./backend
+      dockerfile: Dockerfile
+    container_name: assetflow_backend
+    environment:
+      - DATABASE_URL=${DATABASE_URL:-sqlite:////data/assetflow.db}
+      - SECRET_KEY=${SECRET_KEY:-assetflow-super-secret-key-change-in-production}
+      - ACCESS_TOKEN_EXPIRE_MINUTES=${ACCESS_TOKEN_EXPIRE_MINUTES:-1440}
+      - CORS_ORIGINS=http://localhost,http://localhost:5173,http://localhost:3000,http://frontend
+    volumes:
+      - ./backend:/app/backend
+      - assetflow_data:/data
+    ports:
+      - "8000:8000"
+    restart: unless-stopped
+    healthcheck:
+      test: ["CMD", "curl", "-f", "http://localhost:8000/health"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+
+  # ── Frontend (React + nginx) ──────────────────────────────────────────────────
+  frontend:
+    build:
+      context: ./frontend
+      dockerfile: Dockerfile
+    container_name: assetflow_frontend
+    ports:
+      - "80:80"
+    depends_on:
+      backend:
+        condition: service_healthy
+    restart: unless-stopped
+
+volumes:
+  assetflow_data:
+    driver: local

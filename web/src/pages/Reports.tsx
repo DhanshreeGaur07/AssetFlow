@@ -68,10 +68,7 @@
 282
 283
 import {
-              <p className="text-xs text-warning">4 assets unused for 60+ days — consider redeployment</p>
-            </div>
-          </CardContent>
-        </Card>
+
 
         {/* Maintenance Due / Nearing Retirement */}
         <Card className="border-0 shadow-sm ring-1 ring-border">

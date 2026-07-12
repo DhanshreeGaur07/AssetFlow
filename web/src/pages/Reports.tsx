@@ -1,76 +1,46 @@
-215
-216
-217
-218
-219
-220
-221
-222
-223
-224
-225
-226
-227
-228
-229
-230
-231
-232
-233
-234
-235
-236
-237
-238
-239
-240
-241
-242
-243
-244
-245
-246
-247
-248
-249
-250
-251
-252
-253
-254
-255
-256
-257
-258
-259
-260
-261
-262
-263
-264
-265
-266
-267
-268
-269
-270
-271
-272
-273
-274
-275
-276
-277
-278
-279
-280
-281
-282
-283
+import { useMemo } from "react";
 import {
+  BarChart3,
+  TrendingUp,
+  Wrench,
+  AlertCircle,
+  Zap,
+} from "lucide-react";
+
+import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
+import { Badge } from "@/components/ui/badge";
+import { cn } from "@/lib/utils";
+
+type MaintenanceDueAsset = {
+  tag: string;
+  name: string;
+  reason: string;
+  daysUntilDue: number;
+};
+
+// Minimal, self-contained mock to keep the page buildable.
+// (Replace with real API/data later.)
+const mockMaintenanceDueAssets: MaintenanceDueAsset[] = [
+  { tag: "AST-1042", name: "Laptop - Sales", daysUntilDue: 5, reason: "Battery health check" },
+  { tag: "AST-1088", name: "Projector - Room A", daysUntilDue: 18, reason: "Lamp replacement" },
+  { tag: "AST-1201", name: "Router - Floor 2", daysUntilDue: 28, reason: "Firmware update" },
+];
 
 
-        {/* Maintenance Due / Nearing Retirement */}
+const Reports = () => {
+  const maintenanceDueAssets = useMemo(() => mockMaintenanceDueAssets, []);
+
+  return (
+    <div className="space-y-6">
+      <div>
+        <h1 className="text-2xl font-semibold">Reports</h1>
+        <p className="text-sm text-muted-foreground mt-1">
+          View maintenance status and usage summary.
+        </p>
+      </div>
+
+      {/* Maintenance Due / Nearing Retirement */}
+      <div className="rounded-xl border border-border/60 p-4">
         <Card className="border-0 shadow-sm ring-1 ring-border">
           <CardHeader>
             <div className="flex items-center gap-2">
@@ -82,9 +52,14 @@ import {
           </CardHeader>
           <CardContent className="space-y-3">
             {maintenanceDueAssets.map((asset) => (
-              <div key={asset.tag} className="rounded-lg border p-3">
+              <div
+                key={asset.tag}
+                className="rounded-lg border p-3 bg-card"
+              >
                 <div className="flex items-center justify-between">
-                  <span className="font-mono text-xs font-semibold text-primary">{asset.tag}</span>
+                  <span className="font-mono text-xs font-semibold text-primary">
+                    {asset.tag}
+                  </span>
                   <Badge
                     variant="outline"
                     className={cn(
@@ -133,3 +108,4 @@ import {
 };
 
 export default Reports;
+
